@@ -76,3 +76,31 @@ modify First_Name varchar(50) Not null;
 
 Alter Table customers
 Add constraint uq_Email unique(Email);   
+
+Alter table Accounts
+Add column Branch_ID int;
+
+Alter table Branches
+Add constraint primary key(BranchID);
+
+Alter table Accounts 
+add constraint FK_Account_Branches
+foreign key (Branch_ID) references Branches(BranchID);
+
+Alter table Transactions
+Add column AccountID int ;
+
+Alter table Accounts
+Add constraint primary key(Account_Id);
+
+Alter table Transactions
+Add constraint FK_Account_Transactions 
+foreign key (AccountId) references Accounts(Account_Id);
+
+Alter table loans
+add column Customer_Id int ;
+select * from loans;
+
+Alter table loans 
+add constraint foreign key(Customer_Id) references Customers(Customers_ID);
+
