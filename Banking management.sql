@@ -333,4 +333,101 @@ select transaction_Id,Amount,
 	Max(Amount) over(order by Amount desc) As Maximum_Amount
 from Transactions;
 
+select * from customers
+where first_Name like 'A%';
+
+select * from customers 
+where Email like '%gmail%';
+
+select * from customers 
+where last_Name like '%Kar';
+
+select * from customers 
+where First_Name like 'R%';
+
+select * from customers
+where email like '%yahoo%';
+
+Select * from customers 
+where Last_Name like '%P';
+
+select * from Customers 
+where Phone like '%99';
+
+select * from Accounts 
+where AccountType in ('Saving','Current');
+
+select * from Transactions
+where TransactionType in ('Online','Cash');
+
+select *from Customers 
+where Customers_id in(101,102,105);
+
+SELECT *FROM accounts
+WHERE AccountType IN ('Salary', 'Savings');
+
+select * from transactions
+where TransactionType in('Payment','Deposite');
+
+Select *from Customers 
+where Customers_Id in(103,104);
+
+Select * from Accounts
+where Account_Id in(201,203);	
+
+Select * from Customers
+order by Last_Name Asc;
+
+Select * from Accounts
+order by Balance desc;
+
+Select * from transactions
+order by transactiondDate desc;
+
+Select * from Customers
+order by First_Name Asc;
+
+Select * from Accounts
+order by AccountType asc;
+
+Select * from transactions
+order by Amount desc;
+
+Select * from Customers
+order by DateofBirth desc;
+
+Select * from Accounts
+order by Balance desc
+limit 5;
+
+select * from Customers
+limit 3;
+
+Select * from transactions
+limit 5 offset 3;
+
+Select * from transactions 
+order by Amount desc
+limit 3 ;
+
+select * from Customers
+limit 4;
+
+select * from Accounts
+limit 3 offset 2;
+
+select * from transactions
+limit 5;
+
+select * from Accounts
+where AccountType ='Saving'
+order by Balance desc;
+
+select * from Customers
+where First_Name like'S%'
+limit 5;
+
+SELECT * FROM Transactions
+WHERE TransactionType IN ('Deposit','Withdrawal')
+ORDER BY TransactiondDate DESC;
 
