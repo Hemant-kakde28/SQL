@@ -431,3 +431,102 @@ SELECT * FROM Transactions
 WHERE TransactionType IN ('Deposit','Withdrawal')
 ORDER BY TransactiondDate DESC;
 
+select* from Customers;
+
+Select First_Name ,upper(First_Name) As Uppercasename  from Customers;
+
+Select last_Name,Lower(First_Name) As Lowercasename from Customers;
+
+Select First_Name,length(First_Name) As NameLength from Customers;
+
+select First_Name ,left(First_Name,3) As initilas from customers;
+
+select First_Name,Last_Name,concat(First_Name," ",Last_Name) As FullName from customers; 
+
+Select Round(1256.75) As rounded_value;
+
+Select Ceil(1256.75) AS Ceiling_Value;
+
+select floor(1256.75) As Floor_Value;
+
+Select abs(-1256) As Abs_Value;
+
+Select Mod(25,4) As Mod_Value;
+
+select * from customers;
+
+SELECT CURDATE(); 
+
+SELECT NOW();
+
+SELECT Customers_ID,
+YEAR(DateOfBirth) AS BirthYear
+FROM customers;
+
+SELECT Customers_ID,
+MONTH(DateOfBirth) AS BirthMonth
+FROM customers;
+
+SELECT Customers_ID,
+DATEDIFF(CURDATE(),DateOfBirth) AS Days
+FROM customers;
+
+SELECT
+    First_Name,
+    DateOfBirth,
+    IF(YEAR(DateOfBirth) <= 1995,
+       'Adult',
+       'Young') AS Category
+FROM Customers;
+
+SELECT
+    First_Name,
+    IFNULL(Phone, 'Not Available') AS PhoneNumber
+FROM Customers;
+
+SELECT GREATEST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS LatestBirthDate;
+
+SELECT LEAST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS EarliestBirthDate;
+
+SELECT
+    First_Name,
+    NULLIF(First_Name,'Priya') AS Result
+FROM Customers;
+
+SELECT SUM(Balance) as total_balance
+FROM Accounts;
+
+SELECT AVG(Balance) AS average_balance
+FROM Accounts;
+
+SELECT MAX(Balance) AS highest_balance
+FROM Accounts;
+
+SELECT MIN(Balance) AS lowest_balance
+FROM Accounts;
+
+SELECT COUNT(*) AS total_accounts
+FROM Accounts;
+
+SELECT 
+    AccountType,
+    SUM(Balance) AS TotalBalance
+FROM Accounts
+GROUP BY AccountType;
+
+SELECT 
+    AccountType,
+    SUM(Balance) AS TotalBalance
+FROM Accounts
+GROUP BY AccountType
+HAVING SUM(Balance) > 25000;
