@@ -192,3 +192,145 @@ WHERE AccountID = 202;
 delete from accounts
 where Account_Id =202;
 
+Select * from Customers ;
+
+select First_Name , Lasr_Name ,Email, phone from Customers;
+
+select Account_Id,AccountType ,Balance from Accounts;
+
+Select * from Accounts where AccountType= "Savings";
+
+Select * from Accounts where balance>25000;
+
+select* from transactions where amount between 5000 And 20000; 
+
+select* from Customers;
+
+select First_Name,Lasr_Name,Email,phone
+from customers; 
+
+select Account_Id,AccountType,Balance from Accounts;
+
+select*from Accounts 
+where AccountType ="Savings";
+
+select*from Accounts 
+where Balance >25000;
+
+select*from Transactions 
+where Amount between 5000 and 20000;
+
+SELECT * FROM Customers
+WHERE Customers_ID IN (101,102,103);
+
+SELECT * FROM Customers
+WHERE First_Name LIKE 'R%';
+
+Select * from Accounts
+where Accounttype ="Current"; 
+
+Select * from Accounts
+where Balance <15000 ; 
+
+Select * from Transactions
+where Amount between 1000 and 10000 ; 
+
+SELECT * FROM Customers
+WHERE Customers_ID IN (104,105);
+
+SELECT * FROM Customers
+WHERE Lasr_Name like 'S%';
+
+SELECT * FROM Customers
+ORDER BY First_Name ASC;
+
+SELECT * FROM Accounts
+ORDER BY Balance DESC;
+
+SELECT DISTINCT AccountType
+FROM Accounts;
+
+SELECT * FROM Accounts
+ORDER BY Balance DESC
+LIMIT 3;
+
+SELECT * FROM Transactions
+LIMIT 5 OFFSET 2;
+
+select Last_Name from Customers;
+
+Alter table Customers
+Rename column Lasr_Name to Last_Name;
+
+SELECT * FROM Transactions
+order by  Amount desc;
+
+select distinct TransactionType from Transactions;
+
+SELECT * FROM Transactions
+LIMIT 6 OFFSET 3;
+
+SELECT * FROM Customers
+WHERE Phone IS NULL;
+
+SELECT * FROM Customers
+WHERE Email IS NOT NULL;
+
+SELECT * FROM Customers
+WHERE Email IS NULL;
+
+SELECT * FROM Accounts
+WHERE Balance IS NOT NULL;
+
+SELECT Account_ID,
+       Balance,
+       CASE
+           WHEN Balance >= 50000 THEN 'Premium Account'
+           WHEN Balance >= 25000 THEN 'Standard Account'
+           ELSE 'Basic Account'
+       END AS AccountCategory
+FROM Accounts;
+
+select*from transactions;
+
+select transaction_Id,Amount ,
+	Case 
+		when Amount>=45000 then 'High Transactions'
+        when Amount>=35000 then 'Medium Transactions'
+        else 'Low Transactions'
+        End as TransactionCategory
+from transactions;
+
+SELECT Account_ID,
+       Balance,
+       RANK() OVER (ORDER BY Balance DESC) AS BalanceRank
+FROM Accounts;
+
+SELECT Transaction_ID,
+       Amount,
+       SUM(Amount) OVER (ORDER BY TransactiondDate) AS RunningTotal
+FROM Transactions;
+
+SELECT Transaction_ID,
+       Amount,
+       AVG(Amount) OVER () AS AverageTransaction
+FROM Transactions;
+
+SELECT CustomerID,
+       Balance,
+       RANK() OVER (ORDER BY Balance DESC) AS BalanceRank
+FROM Accounts;
+select * from Accounts;
+
+SELECT Account_ID,
+       Balance,
+       SUM(Balance) OVER (ORDER BY Balance) AS RunningTotal
+FROM Accounts;
+
+select * from Transactions;
+
+select transaction_Id,Amount, 
+	Max(Amount) over(order by Amount desc) As Maximum_Amount
+from Transactions;
+
+
