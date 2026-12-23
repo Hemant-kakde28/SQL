@@ -615,3 +615,17 @@ from Accounts a
 inner join transactions t
 where a.Balance>3000
 order by a.balance desc;
+
+select avg(Amount) from transactions;
+
+Select * from transactions where amount >(select Avg(Amount) from transactions);
+
+Select Account_Id AccountType,Balance,CustomerID from accounts
+where balance >(Select avg(Balance) from Accounts)
+order by balance desc;
+
+Select Account_Id,AccountType,Balance,CustomerID from Accounts
+where Account_Id in (Select Account_Id from transactions where TransactionType ='Deposit');
+
+select Account_Id,AccountType,Balance,CustomerID from Accounts 
+where balance=(select max(balance) from accounts );
